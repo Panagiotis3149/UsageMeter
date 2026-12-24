@@ -11,7 +11,7 @@
   <DefineConstants>HOST</DefineConstants>
  </PropertyGroup>
  <ItemGroup>
-  <Compile Include="../Strip.cs;../Data.cs;../Samples.cs;../Wire.cs"/>
+  <Compile Include="../Taskbar/Strip.cs;../Core/Data.cs;../Core/Samples.cs;../Core/Wire.cs"/>
  </ItemGroup>
 </Project>
 

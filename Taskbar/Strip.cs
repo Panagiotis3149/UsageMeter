@@ -1,5 +1,8 @@
 using System.Runtime.InteropServices;
-using static Data;
+using static wtf.pana.usage.Data;
+
+namespace wtf.pana.usage;
+
 unsafe static class Strip {
  const string U="user32",G="gdiplus",D="gdi32";
  [StructLayout(LayoutKind.Sequential)] public struct Rect { public int l,t,r,b; }

@@ -10,3 +10,4 @@ Gemini.svg
 *.bmp
 capture*.png
 release/
+publish.ps1

@@ -9,11 +9,11 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Dispatching;
 using System.Runtime.InteropServices;
 using Windows.Graphics;
-using static Data;
+using static wtf.pana.usage.Data;
 using static Microsoft.UI.Colors;
 using Window=Microsoft.UI.Xaml.Window;
 
-namespace Meter {
+namespace wtf.pana.usage;
 public sealed partial class MeterApp:Application {
  public MeterApp(){
   UnhandledException+=(_,e)=>Program.Log(e.Exception.ToString());
@@ -25,7 +25,6 @@ public sealed partial class MeterApp:Application {
   
   try{Program.Start();}catch(Exception e){Program.Log(e.ToString());throw;}
  }
-}
 }
 static class Program {
  public static void Log(string text){try{Directory.CreateDirectory(Folder);File.AppendAllText(Path.Combine(Folder,"meter.log"),text+Environment.NewLine);}catch{}}
@@ -69,7 +68,7 @@ static class Program {
   if(!Environment.GetCommandLineArgs().Contains("--panel"))return;
   WinRT.ComWrappersSupport.InitializeComWrappers();
   
-  Application.Start(_=>{try{new Meter.MeterApp();}catch(Exception e){Log(e.ToString());throw;}});
+  Application.Start(_=>{try{new wtf.pana.usage.MeterApp();}catch(Exception e){Log(e.ToString());throw;}});
  }
  public static void Start(){
   colors=new();

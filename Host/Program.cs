@@ -2,7 +2,8 @@ using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Microsoft.Win32;
-using static Data;
+using wtf.pana.usage;
+using static wtf.pana.usage.Data;
 
 [assembly:System.Runtime.Versioning.SupportedOSPlatform("windows")]
 static class Program {

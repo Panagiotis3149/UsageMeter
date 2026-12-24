@@ -1,8 +1,11 @@
 using System.Diagnostics;
 using System.Text.Json;
 using System.Globalization;
-using static Data;
+using static wtf.pana.usage.Data;
 using J=System.Text.Json.JsonElement;
+
+namespace wtf.pana.usage;
+
 
 static class Providers {
  static string Field(J obj,string name)=>obj.TryGetProperty(name,out var v)?v.ToString():"";

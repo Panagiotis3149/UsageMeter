@@ -1,3 +1,5 @@
+namespace wtf.pana.usage;
+
 static class Samples {
  public static readonly string[] Labels=["Live","Full","Low","5h empty","Week empty","Both empty","Banked","No weekly","Two providers","Offline","All six"];
  public static Reading[] Make(int mode){

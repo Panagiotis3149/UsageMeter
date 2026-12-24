@@ -4,6 +4,9 @@ using System.Text.Json;
 using Microsoft.Win32;
 using J=System.Text.Json.JsonElement;
 
+namespace wtf.pana.usage;
+
+
 record Limit(string Label,int Left,long Reset){
  public string Time=>Reset>0?DateTimeOffset.FromUnixTimeSeconds(Reset).LocalDateTime.ToString("ddd d, MMM HH:mm"):"Reset time unavailable";
  public string Remaining{get{
