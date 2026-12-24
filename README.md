@@ -4,9 +4,9 @@ Meter shows how much AI usage you have left on the primary horizontal Windows 10
 
 The widget sits beside the notification area and follows it when the taskbar hides. It does not reserve space on the taskbar, so a crowded taskbar can overlap it.
 
-![Popup with Codex and Claude](screenshots/Live.png) ![Settings](screenshots/Settings.png)
+![Popup with Codex and Claude](Screenshots/Live.png) ![Settings](Screenshots/Settings.png)
 
-![Taskbar, two rows](screenshots/Stack.png) ![Taskbar, all six providers](screenshots/Compact.png)
+![Taskbar, two rows](Screenshots/Stack.png) ![Taskbar, all six providers](Screenshots/Compact.png)
 
 ## Run
 
