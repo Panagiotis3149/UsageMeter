@@ -15,6 +15,7 @@ using Window=Microsoft.UI.Xaml.Window;
 
 namespace wtf.pana.usage;
 public sealed partial class MeterApp:Application {
+ Window uninstall;
  public MeterApp(){
   UnhandledException+=(_,e)=>Program.Log(e.Exception.ToString());
   
@@ -23,7 +24,7 @@ public sealed partial class MeterApp:Application {
  protected override void OnLaunched(LaunchActivatedEventArgs args){
   SynchronizationContext.SetSynchronizationContext(new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread()));
   
-  try{Program.Start();}catch(Exception e){Program.Log(e.ToString());throw;}
+  try{if(Environment.GetCommandLineArgs().Contains("--uninstall")){uninstall=new UninstallWindow();uninstall.Activate();}else Program.Start();}catch(Exception e){Program.Log(e.ToString());throw;}
  }
 }
 static class Program {
@@ -65,7 +66,8 @@ static class Program {
    Providers.Read().GetAwaiter().GetResult();
    return;
   }
-  if(!Environment.GetCommandLineArgs().Contains("--panel"))return;
+  var args=Environment.GetCommandLineArgs();
+  if(!args.Contains("--panel")&&!args.Contains("--uninstall"))return;
   WinRT.ComWrappersSupport.InitializeComWrappers();
   
   Application.Start(_=>{try{new wtf.pana.usage.MeterApp();}catch(Exception e){Log(e.ToString());throw;}});
@@ -152,7 +154,7 @@ static class Program {
   if(showing)lastClose=Environment.TickCount64;
   activity=Environment.TickCount64;
   showing=tip=false;
-  Strip.HideEdges();
+  Corners.Hide();
   window?.AppWindow.Hide();
  }
  public static void HideTip(){if(tip)Hide();}
@@ -209,7 +211,7 @@ static class Program {
    window.AppWindow.MoveAndResize(new RectInt32(Math.Max(0,edge-w),bottom-h,w,h));
    
    var owner=WinRT.Interop.WindowNative.GetWindowHandle(window);
-   SetWindowRgn(owner,Strip.Corners(owner,w,h,scale,tint.R,tint.G,tint.B),true);
+   SetWindowRgn(owner,Corners.Make(owner,w,h,scale,tint.R,tint.G,tint.B),true);
   }
   root.Loaded+=(_,_)=>root.DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low,()=>Fit());
   panel.SizeChanged+=(_,e)=>{if(Math.Abs(e.NewSize.Height-e.PreviousSize.Height)>.5)root.DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low,()=>Fit());};

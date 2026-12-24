@@ -11,3 +11,6 @@ Gemini.svg
 capture*.png
 release/
 publish.ps1
+installer-out/
+installer-loose/
+Installer/payload.zip

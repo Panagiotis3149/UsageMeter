@@ -11,7 +11,7 @@
 <UseWinUI>true</UseWinUI>
 <DefineConstants>DISABLE_XAML_GENERATED_MAIN</DefineConstants>
 </PropertyGroup>
-<ItemGroup><Compile Remove="Host/**/*.cs"/><Content Include="Connections.txt;Claude.ps1" CopyToOutputDirectory="PreserveNewest"/>
+<ItemGroup><Compile Remove="Host/**/*.cs"/><Compile Remove="Installer/**"/><Page Remove="Installer/**"/><ApplicationDefinition Remove="Installer/**"/><Content Include="Connections.txt;Claude.ps1" CopyToOutputDirectory="PreserveNewest"/>
 <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001"/>
 <Content Include="Assets\*.png" CopyToOutputDirectory="PreserveNewest"/>
 </ItemGroup>
