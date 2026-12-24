@@ -59,7 +59,7 @@ static class Providers {
    }
    int? bank=limits.TryGetProperty("resetCredits",out var credits)&&credits.ValueKind==JsonValueKind.Object?credits.GetProperty("availableCount").GetInt32():null;
    var stamp=Reset(limits,"checkedAt");
-   var r=Pack(rows,"T3 cached"+(stamp>0?" "+DateTimeOffset.FromUnixTimeSeconds(stamp).LocalDateTime.ToString("g"):""),bank);
+   var r=Pack(rows,"T3 cache"+(stamp>0?" "+DateTimeOffset.FromUnixTimeSeconds(stamp).LocalDateTime.ToString("g"):""),bank);
    if(r!=null)return r;
   }
   return null;
@@ -134,7 +134,7 @@ static class Providers {
     if(cached!=null)return cached;
    }catch{}
   }
-  return new(State:i switch{1=>"Connect Claude Code or T3",2=>"No OpenCode quota reported",3=>"Connect Grok Build in T3",4=>"Run Muse Code in T3",_=>"Sign in with agy or T3"});
+  return new(State:i switch{1=>"Connect Claude Code or T3",2=>"No OpenCode quota reported",3=>"Connect Grok Build in T3",4=>"Run Muse Code in T3",_=>"Sign in with Antigravity or T3"});
  }
  public static async Task Read(){
   using var output=new StreamWriter(Console.OpenStandardOutput(),new System.Text.UTF8Encoding(false)){AutoFlush=true};

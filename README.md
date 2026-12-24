@@ -1,6 +1,8 @@
 # Meter
 
-A C# NativeAOT usage meter for the primary horizontal Windows 10 taskbar. Tested on Windows 10 build 19045 with TaskbarX. The Win32 child follows TrayNotifyWnd, including auto-hide. It occupies the gap beside the tray without reserving Explorer layout space. Crowded taskbars can overlap. Windows 11 uses a different shell layout and is unverified.
+Meter shows how much AI usage you have left on the primary horizontal Windows 10 taskbar. It is written in C# and compiled with NativeAOT. It is tested on Windows 10 build 19045 with TaskbarX. Windows 11 has a different taskbar and is untested.
+
+The widget sits beside the notification area and follows it when the taskbar hides. It does not reserve space on the taskbar, so a crowded taskbar can overlap it.
 
 ![Popup with Codex and Claude](Live.png) ![Settings](Settings.png)
 
@@ -8,35 +10,50 @@ A C# NativeAOT usage meter for the primary horizontal Windows 10 taskbar. Tested
 
 ## Run
 
-Keep the release directory together. Run Meter.exe, hover a provider for reset times, click for details, or right-click for settings. Settings → Quit stops the widget. Preferences are stored in HKCU\Software\UsageMeter. No startup task is installed.
+Run `Meter.exe` and keep the files in the release folder together. Hover over a provider to open the popup. Click to keep the popup open. Right-click to open Settings. To stop the widget, choose Quit in Settings.
 
-For sample data choose Settings → Sample data → Two providers → Done. The arrow cycles through ten scenarios. Choose Live or restart to leave preview. Launching Meter.exe --demo while Meter is closed starts the sample grid.
+Meter does not add itself to Windows startup. It stores preferences in `HKCU\Software\UsageMeter`.
 
-Settings → Taskbar weekly shows the weekly balance as a Dot or in Full beside the 5-hour one. In Bar mode the 5-hour bar is on top and the weekly bar below. In Dots mode both windows are always dots.
+## Settings
 
-Settings → Popup style shows Both (bar and percentage), Percent or Bar.
+| Setting | What it changes |
+| --- | --- |
+| Sample data | Shows one of ten sample scenarios. The arrow in the popup shows the next one. Choose Live to return to your usage. |
+| Taskbar style | Shows each provider on the taskbar as Bar, Percent or Dots. |
+| Taskbar weekly | Dot shows the weekly balance as a dot. Full shows it as a second bar below the 5-hour bar, or as a second percentage. Dots style always uses dots, with the 5-hour one first. |
+| Bars per column | Stacks 1, 2 or 3 providers in each column. |
+| Max width (px) | Limits the widget to 48 to 2048 physical pixels. Clear the field for Auto. |
+| Popup style | Shows Both (bar and percentage), Percent or Bar. |
+| Reset times | None hides them. Compact shows the time left, such as 3h or 3d 3h. Expanded shows the date and time. |
+| Extra reset forecast | Shows the odds of an extra Codex reset. |
 
-Settings → Reset times offers None, Compact (time remaining, such as 3h or 3d 3h) and Expanded (full date and time).
+Running `Meter.exe --demo` while Meter is closed starts with sample data.
 
-Settings → Bars per column snaps to 1, 2, or 3 rows. Max width (px) caps the whole widget in physical pixels from 48 to 2048. Clear the field for Auto. Meter shortens bars to fit the estimated TaskbarX gap, then falls back to logos and fewer columns if necessary. The flyout retains all enabled providers. A dashed track indicates unavailable data. The bar shows remaining capacity. If the short window is empty, the bar switches to the weekly balance and the short window gets a red dot. In Dots mode the short window comes first. Gold dots represent banked Codex resets with one dot per reset.
+## Reading the widget
 
-## Memory and responsiveness
+A bar shows the capacity you have left. A dashed track means there is no data. When the 5-hour window is empty, the bar shows the weekly balance and the 5-hour dot turns red. Each gold dot is one banked Codex reset.
 
-Meter.exe owns the taskbar and provider refreshes. It runs a short-lived Meter.Panel.exe --read process for provider checks and starts Meter.Panel.exe --panel as the pointer approaches the meter and passes snapshots over private redirected streams. The WinUI process exits ten seconds after dismissal. Direct clicks without pointer approach can incur cold startup. Keep both executables in the same folder. The Codex CLI may run briefly during refresh.
+If the widget does not fit, Meter shortens the bars first. It then shows only the logos, and then fewer columns. The popup always lists every enabled provider.
+
+## Processes
+
+`Meter.exe` draws the taskbar widget and starts provider checks. It runs `Meter.Panel.exe --read` to read usage, and that process exits when it finishes. It starts `Meter.Panel.exe --panel` when the pointer approaches the widget. The popup process exits ten seconds after the popup closes. A click that arrives before the process has started opens more slowly. The Codex CLI may run briefly during a refresh.
 
 ## Providers
 
-See [Connections.txt](Connections.txt). Codex requests account/rateLimits/read from your local app-server at startup, every two minutes and on refresh. It reads no session logs and never consumes resets. The forecast is optional, separate from account resets and fetched from [Codex Reset](https://codex-reset.com/api/forecast).
+[Connections.txt](Connections.txt) explains how to connect each provider.
 
-Claude Code needs [status line input](https://code.claude.com/docs/en/statusline). Claude data can age between updates. Connection instructions are bundled.
+- Codex. Meter asks your local Codex app server for `account/rateLimits/read` at startup, every two minutes and when you refresh. It reads no session logs and never uses a reset.
+- Claude. Meter reads [status line input](https://code.claude.com/docs/en/statusline) from Claude Code, or usage that T3 has cached. The numbers can be older than your last request.
+- OpenCode 2 and Antigravity. Meter reads the usage report from each CLI.
+- Grok Build and Muse Code. Meter needs a running local T3 server with [usage access](https://t3.codes/docs/usage). It uses the first account that reports limits.
 
-OpenCode 2 and Antigravity use CLI quota reports. Grok Build and Muse Code require a running local T3 server with [usage access](https://t3.codes/docs/usage). The first matching cached account with reported limits is used. T3 is also a fallback for Claude, OpenCode and Antigravity. Codex remains live-only.
+The reset forecast comes from [Codex Reset](https://codex-reset.com/api/forecast) and is separate from your account's resets.
 
 ## Build
 
-Use a Windows x64 .NET 10 or later SDK, MSVC x64 build tools and Windows SDK. Run .\publish.ps1 from a developer PowerShell. A local msvc-kit installation is detected if available. The release includes the Windows App Runtime and compiled XAML resources.
+You need a Windows x64 .NET SDK, version 10 or later, the MSVC x64 build tools and the Windows SDK. Run `.\publish.ps1` from a developer PowerShell. The script also finds a local msvc-kit installation. The release folder includes the Windows App Runtime and the compiled XAML resources.
 
-Provider marks are derived from the OpenAI ChatGPT web icon, the Claude favicon, and the OpenCode, Grok Build, Muse Code and Antigravity marks from T3 harness assets. All marks belong to their owners. Review redistribution permissions before publishing.
+## Logos
 
-
-
+The provider logos come from the OpenAI ChatGPT web icon, the Claude favicon and the T3 assets for OpenCode, Grok Build, Muse Code and Antigravity. Each logo belongs to its owner. Check the redistribution permissions before you publish.

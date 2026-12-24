@@ -262,7 +262,7 @@ static class Program {
     line.Children.Add(new Microsoft.UI.Xaml.Shapes.Ellipse{Width=8,Height=8,Fill=new SolidColorBrush(Windows.UI.Color.FromArgb(255,255,211,79))});
    lines.Children.Add(line);
   }
-  Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(lines,$"{count} banked resets");
+  Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(lines,count==1?"1 banked reset":$"{count} banked resets");
   return lines;
  }
  static void Render(){
@@ -328,7 +328,7 @@ static class Program {
     PlaceholderText="Auto",Value=WidthLimit>0?WidthLimit:double.NaN
    };
    Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(limitBox,"Maximum width in pixels");
-   ToolTipService.SetToolTip(limitBox,"48–2048 pixels | Clear to use available space");
+   ToolTipService.SetToolTip(limitBox,"48 to 2048 pixels. Clear the field to fit the free space.");
    limitBox.ValueChanged+=(_,e)=>{
     int pixels=double.IsNaN(e.NewValue)?0:Math.Clamp((int)Math.Round(e.NewValue),48,2048);
     if(pixels>0&&pixels!=e.NewValue)limitBox.Value=pixels;
@@ -356,7 +356,7 @@ static class Program {
     logo.VerticalAlignment=VerticalAlignment.Center;
     logo.Margin=new Thickness(-2,0,0,0);
     Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(logo,Names[i]);
-    ToolTipService.SetToolTip(logo,Names[i]+" | "+r.State);
+    ToolTipService.SetToolTip(logo,Names[i]+"\n"+r.State);
     group.Children.Add(logo);
 
     var lines=new StackPanel{Spacing=4,VerticalAlignment=VerticalAlignment.Center,Width=width-62};
@@ -376,14 +376,14 @@ static class Program {
      var label=Text(l.Label,12);label.MaxWidth=Detail==1?width-102:48;
      var limit=Pair(label,value);
      limit.MinHeight=Resets==1?16:20;
-     ToolTipService.SetToolTip(limit,l.Label+" remaining | resets "+l.Time);
+     ToolTipService.SetToolTip(limit,l.Label+" remaining. "+(l.Reset>0?"Resets: "+l.Time:l.Time)+".");
      lines.Children.Add(limit);
      if(Resets==1&&l.Remaining!=""){
       var left=Text(l.Remaining,10.5,true);left.Margin=new Thickness(0,-6,0,1);
       lines.Children.Add(left);
      }
      if(Resets==2){
-      var full=Text(l.Label+" | "+l.Time,11,true);full.Margin=new Thickness(0,-6,0,1);
+      var full=Text(l.Reset>0?"Resets: "+l.Time:l.Time,11,true);full.Margin=new Thickness(0,-6,0,1);
       lines.Children.Add(full);
      }
     }
@@ -410,7 +410,7 @@ static class Program {
      forecast.Margin=new Thickness(24+Gap,0,0,0);
      forecast.MaxWidth=width-125;
      actions.Margin=new Thickness(0,0,-9,0);
-     ToolTipService.SetToolTip(forecast,"Extra reset odds | codex-reset.com");
+     ToolTipService.SetToolTip(forecast,"Extra reset odds from codex-reset.com");
      var odds=Pair(forecast,actions);
      if(Resets!=0)odds.Margin=new Thickness(0,-6,0,0);
      body.Children.Add(odds);

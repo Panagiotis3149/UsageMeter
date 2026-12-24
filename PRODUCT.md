@@ -1,2 +1,11 @@
 # Meter
-Windows 10 developers using TaskbarX need a glance at remaining AI capacity while coding. Use a transparent Win32 taskbar surface and a compact WinUI 3 acrylic flyout. Prioritize live Codex account data, independent display settings, readable reset times and explicit missing data. Follow the supplied desktop capture. Respect keyboard access and system motion settings.
+
+Meter is for developers on Windows 10 with TaskbarX who want to see their remaining AI usage while they code. It draws a transparent widget on the taskbar and opens a compact WinUI 3 acrylic popup.
+
+Priorities:
+
+- Live Codex account data.
+- Separate display settings for the taskbar and the popup.
+- Readable reset times.
+- A visible state when data is missing.
+- Keyboard access and the system motion settings.

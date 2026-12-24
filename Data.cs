@@ -5,7 +5,7 @@ using Microsoft.Win32;
 using J=System.Text.Json.JsonElement;
 
 record Limit(string Label,int Left,long Reset){
- public string Time=>Reset>0?DateTimeOffset.FromUnixTimeSeconds(Reset).LocalDateTime.ToString("ddd d MMM HH:mm"):"Reset unavailable";
+ public string Time=>Reset>0?DateTimeOffset.FromUnixTimeSeconds(Reset).LocalDateTime.ToString("ddd d, MMM HH:mm"):"Reset time unavailable";
  public string Remaining{get{
   if(Reset<=0)return "";
   long minutes=(Reset-DateTimeOffset.UtcNow.ToUnixTimeSeconds()+59)/60;
@@ -87,7 +87,7 @@ static class Data {
     var r=doc.RootElement;
     Live[i]=new(Parse(r,"five_hour","5-hour",true),Parse(r,"seven_day","Weekly",true),State:"Claude Code "+File.GetLastWriteTime(path).ToString("g"));
    }
-  }catch{Live[i]=new(State:i==0?"Check Codex CLI and sign-in":"Connect Claude Code status line");}
+  }catch{Live[i]=new(State:i==0?"Check Codex CLI sign-in":"Connect Claude Code status line");}
  }
  public static async Task Predict(){
   try{
