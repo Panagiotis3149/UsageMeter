@@ -2,6 +2,10 @@
 
 A C# NativeAOT usage meter for the primary horizontal Windows 10 taskbar. Tested on Windows 10 build 19045 with TaskbarX. The Win32 child follows TrayNotifyWnd, including auto-hide. It occupies the gap beside the tray without reserving Explorer layout space. Crowded taskbars can overlap. Windows 11 uses a different shell layout and is unverified.
 
+![Popup with Codex and Claude](Live.png) ![Settings](Settings.png)
+
+![Taskbar, two rows](Stack.png) ![Taskbar, all six providers](Compact.png)
+
 ## Run
 
 Keep the release directory together. Run Meter.exe, hover a provider for reset times, click for details, or right-click for settings. Settings → Quit stops the widget. Preferences are stored in HKCU\Software\UsageMeter. No startup task is installed.
