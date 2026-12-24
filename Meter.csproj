@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<ApplicationManifest>app.manifest</ApplicationManifest><RootNamespace>Meter</RootNamespace><AssemblyName>Meter.Panel</AssemblyName><OutputType>WinExe</OutputType>
+<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+<PlatformTarget>x64</PlatformTarget>
+<WindowsPackageType>None</WindowsPackageType>
+<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained><PublishAot>true</PublishAot>
+<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+<ImplicitUsings>enable</ImplicitUsings>
+<UseWinUI>true</UseWinUI>
+<DefineConstants>DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+</PropertyGroup>
+<ItemGroup><Compile Remove="Host/**/*.cs"/><Content Include="Connections.txt;Claude.ps1" CopyToOutputDirectory="PreserveNewest"/>
+<PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260921001"/>
+<Content Include="Assets\*.png" CopyToOutputDirectory="PreserveNewest"/>
+</ItemGroup>
+</Project>

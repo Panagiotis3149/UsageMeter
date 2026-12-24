@@ -1,0 +1,12 @@
+bin/
+obj/
+out/
+.proofwork/
+*.log
+*.raw
+tracker.html
+forecast.json
+Gemini.svg
+*.bmp
+capture*.png
+release/

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <AssemblyName>Meter</AssemblyName>
+  <TargetFramework>net10.0</TargetFramework>
+  <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  <OutputType>WinExe</OutputType>
+  <ApplicationManifest>../app.manifest</ApplicationManifest>
+  <InvariantGlobalization>true</InvariantGlobalization><PublishAot>true</PublishAot>
+  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <DefineConstants>HOST</DefineConstants>
+ </PropertyGroup>
+ <ItemGroup>
+  <Compile Include="../Strip.cs;../Data.cs;../Samples.cs;../Wire.cs"/>
+ </ItemGroup>
+</Project>
+

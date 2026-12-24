@@ -1,0 +1,17 @@
+Meter connections
+
+Sign in with each provider's CLI or T3 and enable the provider in Settings. A dashed bar means no quota was reported.
+
+Codex: Run codex login with ChatGPT. Meter reads only live account/rateLimits/read results. METER_CODEX can point to codex.exe.
+
+Claude: Run claude auth login. Pipe Claude Code's status line JSON to Claude.ps1, or enable Claude usage in T3. Status line snapshots reflect the last Claude Code update. See https://code.claude.com/docs/en/statusline
+
+OpenCode: Use opencode auth login and an eligible subscription. Meter runs opencode api GET /api/experimental/usage/limits --standalone with OpenCode 2 for Go windows and Console budgets. METER_OPENCODE can point to opencode.exe.
+
+Grok Build and Muse Code: Connect these in T3, grant Usage access there and keep the T3 server running. Use browser sign-in for Grok Build. For Muse Code run muse login and use a thread in T3 after each restart.
+
+Antigravity: Sign in with Google using Antigravity CLI 1.5.22 or newer. Meter reads agy usage --json. METER_AGY can point to agy.exe. Model groups have independent limits.
+
+T3: Meter reads cached t3 usage limits JSON for Grok Build and Muse Code, and as fallback for Claude, OpenCode and Antigravity. It uses the first matching account with quota windows. METER_T3 can point to t3.exe or t3.cmd. T3CODE_HOME selects the local server. Cache freshness depends on T3. Hover a logo for source and time.
+
+Restart Meter after changing environment variables. The optional public forecast contacts codex-reset.com without account details.
