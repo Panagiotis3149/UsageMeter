@@ -41,7 +41,7 @@ If the widget does not fit, Meter shortens the bars first. It then shows only th
 
 ## Providers
 
-[Connections.txt](Connections.txt) explains how to connect each provider.
+[Connections.md](Connections.md) explains how to connect each provider.
 
 - Codex. Meter asks your local Codex app server for `account/rateLimits/read` at startup, every two minutes and when you refresh. It reads no session logs and never uses a reset.
 - Claude. Meter reads [status line input](https://code.claude.com/docs/en/statusline) from Claude Code, or usage that T3 has cached. The numbers can be older than your last request.

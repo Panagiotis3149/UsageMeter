@@ -342,7 +342,7 @@ static class Program {
    Choice("Popup style","Details",Detail,["Both","Percent","Bar"],v=>Detail=v);
    Choice("Reset times","ResetTimes",Resets,["None","Compact","Expanded"],v=>Resets=v);
    Choice("Extra reset forecast","Forecast",Forecast,["Off","On"],v=>Forecast=v);
-   body.Children.Add(Button("Connection instructions",()=>System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Path.Combine(AppContext.BaseDirectory,"Connections.txt")){UseShellExecute=true}),true));
+   body.Children.Add(Button("Connection instructions",()=>System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Path.Combine(AppContext.BaseDirectory,"Connections.md")){UseShellExecute=true}),true));
   }else{
    if(Mask==0&&Preview==0)body.Children.Add(Text("Choose an integration in Settings."));
    foreach(int i in Active){
